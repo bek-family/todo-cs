@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Todo, a Bek OS app in C#: componentize-dotnet's SDK builds it ahead of
+       time (NativeAOT-LLVM) into a component of the phone's world, which
+       bek-app writes into target/bek/cs/wit at each build. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Todo</RootNamespace>
+    <AssemblyName>todo</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RuntimeIdentifier>wasi-wasm</RuntimeIdentifier>
+    <UseAppHost>false</UseAppHost>
+    <PublishTrimmed>true</PublishTrimmed>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BytecodeAlliance.Componentize.DotNet.Wasm.SDK" Version="0.8.0-preview00011" />
+    <!-- NativeAOT-LLVM's compiler for the computer that builds it. -->
+    <PackageReference Include="runtime.$(NETCoreSdkPortableRuntimeIdentifier).microsoft.dotnet.ilcompiler.llvm" Version="10.0.0-rc.1.26306.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Wit Include="target/bek/cs/wit" World="phone-app" />
+    <!-- The unit tests are a project of their own, on this computer's .NET. -->
+    <Compile Remove="tests/**" />
+  </ItemGroup>
+
+</Project>
